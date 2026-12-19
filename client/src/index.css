@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --color-brand-950: #06223d;
+  --color-brand-900: #0b3b66;
+  --color-brand-800: #114b7f;
+  --color-brand-700: #165e9e;
+  --color-brand-600: #1e74bd;
+  --color-brand-100: #e0eef9;
+  --color-brand-50: #f0f6fc;
+  --color-accent-700: #b8440a;
+  --color-accent-600: #d95810;
+  --color-accent-500: #f06d18;
+  --color-accent-400: #fb8c3c;
+  --color-accent-100: #ffedd5;
+  --color-accent-50: #fff7ed;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #f8fafc;
+    color: #0f172a;
+    overflow-x: hidden;
+  }
+
+  /* Accessible visible focus indicators (SRS Section 23.4 & 43.1) */
+  :focus-visible {
+    outline: 2.5px solid #f06d18;
+    outline-offset: 2px;
+  }
+}
+
+/* Hide native search cancel icon so only our custom accessible clear button renders */
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Smooth print/focus friendliness */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
