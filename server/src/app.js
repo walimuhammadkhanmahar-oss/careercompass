@@ -51,6 +51,16 @@ export function createApp() {
   app.use(requestLogger);
   app.use('/api', generalLimiter);
 
+  // Root health/info route (helpful on Vercel backend URL)
+  app.get('/', (_req, res) => {
+    res.status(200).json({
+      success: true,
+      service: 'CareerCompass API',
+      status: 'running',
+      health: '/api/health',
+    });
+  });
+
   // Routes
   app.use('/api', publicRoutes);
   app.use('/api/auth', authRoutes);
